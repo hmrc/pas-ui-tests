@@ -20,7 +20,7 @@ import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.verbs.ShouldVerb
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.{AuthWizard, BeforeYouStart, CISAdditionalDetails, CISAppealablePenalties, CISContractorEndDate, CISWhyYouAreAppealing, ExcuseEndDateKnown, FileTheReturnDate, ReasonableExcuseEndDate, SendYourAppeal}
+import uk.gov.hmrc.ui.pages.{AuthWizard, BeforeYouStart, CISAdditionalDetails, CISAppealConfirmation, CISAppealablePenalties, CISContractorEndDate, CISWhyYouAreAppealing, ExcuseEndDateKnown, FileTheReturnDate, ReasonableExcuseEndDate, SendYourAppeal}
 import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
 import uk.gov.hmrc.ui.util.Users.UserTypes.Organisation
 import org.openqa.selenium.By
@@ -111,9 +111,11 @@ class cisFlowSpec
       SendYourAppeal.clickAcceptAndSend()
 
       /*
-
-      Then ("the user is navigated to Appeal received")
+        Then ("the user is navigated to Appeal received")
        */
+
+      Then("the CISAppealConfirmation page is shown")
+      CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
 
     Scenario("CIS Penalties and Appeals Flow for excuse group 3 - None of these") {
@@ -197,8 +199,11 @@ class cisFlowSpec
       SendYourAppeal.clickAcceptAndSend()
 
       /*
-      Then ("the user is navigated to Appeal received")
+        Then ("the user is navigated to Appeal received")
        */
+
+      Then("the CISAppealConfirmation page is shown")
+      CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
 
     Scenario("CIS Penalties and Appeals Flow for excuse group 5 - I am no longer a CIS contractor") {
@@ -261,6 +266,9 @@ class cisFlowSpec
       /*
         Then ("the user is navigated to Appeal received")
        */
+
+      Then("the CISAppealConfirmation page is shown")
+      CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
 
     Scenario("CIS Penalties and Appeals Flow for excuse group 6 - I filed the return on time") {
@@ -321,9 +329,11 @@ class cisFlowSpec
       SendYourAppeal.clickAcceptAndSend()
 
       /*
-      Then ("the user is navigated to Appeal received")
-
+        Then ("the user is navigated to Appeal received")
        */
+
+      Then("the CISAppealConfirmation page is shown")
+      CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
 
     Scenario("CIS Penalties and Appeals Flow for excuse group 7 - I am a deemed contractor") {
@@ -362,8 +372,11 @@ class cisFlowSpec
       SendYourAppeal.clickAcceptAndSend()
 
       /*
-      Then ("the user is navigated to Appeal received")
+        Then ("the user is navigated to Appeal received")
        */
+
+      Then("the CISAppealConfirmation page is shown")
+      CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
   }
 }
