@@ -20,7 +20,7 @@ import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.verbs.ShouldVerb
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
-import uk.gov.hmrc.ui.pages.{AuthWizard, BeforeYouStart, CISAdditionalDetails, CISAppealConfirmation, CISAppealablePenalties, CISContractorEndDate, CISWhyYouAreAppealing, ExcuseEndDateKnown, FileTheReturnDate, ReasonableExcuseEndDate, SendYourAppeal}
+import uk.gov.hmrc.ui.pages.{AuthWizard, BeforeYouStart, CISAdditionalDetails, CISAppealConfirmation, CISAppealReceived, CISAppealablePenalties, CISContractorEndDate, CISWhyYouAreAppealing, ExcuseEndDateKnown, FileTheReturnDate, ReasonableExcuseEndDate, SendYourAppeal}
 import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
 import uk.gov.hmrc.ui.util.Users.UserTypes.Organisation
 import org.openqa.selenium.By
@@ -109,11 +109,11 @@ class cisFlowSpec
 
       When("the user accepts and sends their appeal")
       SendYourAppeal.clickAcceptAndSend()
+      Then("the CISAppealReceived page is shown")
+      CISAppealReceived.verifyPageTitle(CISAppealReceived.pageTitle)
 
-      /*
-        Then ("the user is navigated to Appeal received")
-       */
-
+      When("the user views their appeal confirmation")
+      CISAppealReceived.clickViewOrPrintAppealConfirmation()
       Then("the CISAppealConfirmation page is shown")
       CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
@@ -197,11 +197,11 @@ class cisFlowSpec
 
       When("the user accepts and sends their appeal")
       SendYourAppeal.clickAcceptAndSend()
+      Then("the CISAppealReceived page is shown")
+      CISAppealReceived.verifyPageTitle(CISAppealReceived.pageTitle)
 
-      /*
-        Then ("the user is navigated to Appeal received")
-       */
-
+      When("the user views their appeal confirmation")
+      CISAppealReceived.clickViewOrPrintAppealConfirmation()
       Then("the CISAppealConfirmation page is shown")
       CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
@@ -262,11 +262,11 @@ class cisFlowSpec
 
       When("the user accepts and sends their appeal")
       SendYourAppeal.clickAcceptAndSend()
+      Then("the CISAppealReceived page is shown")
+      CISAppealReceived.verifyPageTitle(CISAppealReceived.pageTitle)
 
-      /*
-        Then ("the user is navigated to Appeal received")
-       */
-
+      When("the user views their appeal confirmation")
+      CISAppealReceived.clickViewOrPrintAppealConfirmation()
       Then("the CISAppealConfirmation page is shown")
       CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
@@ -327,11 +327,11 @@ class cisFlowSpec
 
       When("the user accepts and sends their appeal")
       SendYourAppeal.clickAcceptAndSend()
+      Then("the CISAppealReceived page is shown")
+      CISAppealReceived.verifyPageTitle(CISAppealReceived.pageTitle)
 
-      /*
-        Then ("the user is navigated to Appeal received")
-       */
-
+      When("the user views their appeal confirmation")
+      CISAppealReceived.clickViewOrPrintAppealConfirmation()
       Then("the CISAppealConfirmation page is shown")
       CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
@@ -370,11 +370,11 @@ class cisFlowSpec
 
       When("the user accepts and sends their appeal")
       SendYourAppeal.clickAcceptAndSend()
+      Then("the CISAppealReceived page is shown")
+      CISAppealReceived.verifyPageTitle(CISAppealReceived.pageTitle)
 
-      /*
-        Then ("the user is navigated to Appeal received")
-       */
-
+      When("the user views their appeal confirmation")
+      CISAppealReceived.clickViewOrPrintAppealConfirmation()
       Then("the CISAppealConfirmation page is shown")
       CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
     }
