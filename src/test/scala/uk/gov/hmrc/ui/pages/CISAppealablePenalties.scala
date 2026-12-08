@@ -26,7 +26,7 @@ object CISAppealablePenalties extends BasePage {
   override def pageTitle: String =
     "Appealable penalties - Penalties and Appeals - GOV.UK"
 
-  val penaltyID = "a[href ='/cis-paye-penalties-and-appeals/before-you-start/100003']"
+  val penaltyID = "a[href ='/cis-paye-penalties-and-appeals/before-you-start/100000003']"
 
   def clickPenaltyID(): Unit = click(By.cssSelector(penaltyID))
 }
