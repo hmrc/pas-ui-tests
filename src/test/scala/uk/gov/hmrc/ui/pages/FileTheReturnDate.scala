@@ -21,7 +21,7 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object FileTheReturnDate extends BasePage {
 
-  override def pageUrl: String = "cis-paye-penalties-and-appeals/when-did-you-file-the-return"
+  override def pageUrl: String = "appeal-a-cis-penalty/when-did-you-file-the-return"
 
   override def pageTitle: String =
     "When did you file the return? - Penalties and Appeals - GOV.UK"

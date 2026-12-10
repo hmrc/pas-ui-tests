@@ -20,7 +20,7 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object LandingPage extends BasePage {
 
-  override def pageUrl: String = "cis-paye-penalties-and-appeals"
+  override def pageUrl: String = "appeal-a-cis-penalty"
 
   override def pageTitle: String =
     "cis-paye-penalties-and-appeals-frontend - Penalties and Appeals - GOV.UK"

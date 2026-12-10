@@ -51,10 +51,10 @@ object AuthWizard extends BasePage {
     val Redirect =
       if (
         Env.baseUrl.equals(
-          "http://localhost:9949/auth-login-stub/gg-sign-in?continue=http://localhost:61002/cis-paye-penalties-and-appeals"
+          "http://localhost:9949/auth-login-stub/gg-sign-in?continue=http://localhost:61002/appeal-a-cis-penalty"
         )
-      ) "http://localhost:61002/cis-paye-penalties-and-appeals"
-      else s"${Env.baseUrl}/cis-paye-penalties-and-appeals"
+      ) "http://localhost:61002/appeal-a-cis-penalty"
+      else s"${Env.baseUrl}/appeal-a-cis-penalty"
     Redirect
   }
 

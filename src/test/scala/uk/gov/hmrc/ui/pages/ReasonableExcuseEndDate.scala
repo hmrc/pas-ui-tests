@@ -21,7 +21,7 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object ReasonableExcuseEndDate extends BasePage {
 
-  override def pageUrl: String = "cis-paye-penalties-and-appeals/reasonable-excuse-end-date"
+  override def pageUrl: String = "appeal-a-cis-penalty/reasonable-excuse-end-date"
 
   override def pageTitle: String =
     "When did your reasonable excuse end? - Penalties and Appeals - GOV.UK"
