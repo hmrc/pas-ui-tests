@@ -21,7 +21,7 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object CISWhyYouAreAppealing extends BasePage {
 
-  override def pageUrl: String = "cis-paye-penalties-and-appeals/why-you-are-appealing"
+  override def pageUrl: String = "appeal-a-cis-penalty/why-you-are-appealing"
 
   override def pageTitle: String =
     "Why are you appealing this penalty? - Penalties and Appeals - GOV.UK"
