@@ -18,15 +18,17 @@ package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.PAYEAppealablePenalties.click
 
 object CISAppealablePenalties extends BasePage {
 
   override def pageUrl: String = "appeal-a-cis-penalty/appealable-penalties"
 
   override def pageTitle: String =
-    "Appealable penalties - Penalties and Appeals - GOV.UK"
+    "Penalties you can appeal - Penalties and Appeals - GOV.UK"
 
-  val penaltyID = "a[href ='/appeal-a-cis-penalty/before-you-start/100000003']"
+  val penaltyID = "(//a[starts-with(@href, '/appeal-a-cis-penalty/before-you-start/')])[1]"
 
-  def clickPenaltyID(): Unit = click(By.cssSelector(penaltyID))
+  def clickPenaltyID(): Unit =
+    click(By.xpath(penaltyID))
 }
