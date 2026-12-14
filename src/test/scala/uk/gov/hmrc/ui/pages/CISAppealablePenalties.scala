@@ -22,10 +22,10 @@ import uk.gov.hmrc.ui.pages.PAYEAppealablePenalties.click
 
 object CISAppealablePenalties extends BasePage {
 
-  override def pageUrl: String = "appeal-a-cis-penalty/appealable-penalties"
+  override def pageUrl: String = "appeal-a-cis-penalty/penalties-you-can-appeal"
 
   override def pageTitle: String =
-    "Penalties you can appeal - Penalties and Appeals - GOV.UK"
+    "Penalties you can appeal - Appeal a CIS Penalty - GOV.UK"
 
   val penaltyID = "(//a[starts-with(@href, '/appeal-a-cis-penalty/before-you-start/')])[1]"
 

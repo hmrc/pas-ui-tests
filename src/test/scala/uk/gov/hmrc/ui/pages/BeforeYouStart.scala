@@ -23,5 +23,5 @@ object BeforeYouStart extends BasePage {
   override def pageUrl: String = "appeal-a-cis-penalty/before-you-start"
 
   override def pageTitle: String =
-    "Before you start - Penalties and Appeals - GOV.UK"
+    "Before you start - Appeal a CIS Penalty - GOV.UK"
 }

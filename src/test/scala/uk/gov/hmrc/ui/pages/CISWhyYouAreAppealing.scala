@@ -16,15 +16,14 @@
 
 package uk.gov.hmrc.ui.pages
 
-import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
 object CISWhyYouAreAppealing extends BasePage {
 
-  override def pageUrl: String = "appeal-a-cis-penalty/why-you-are-appealing"
+  override def pageUrl: String = "appeal-a-cis-penalty/reason-for-appeal"
 
   override def pageTitle: String =
-    "Why are you appealing this penalty? - Penalties and Appeals - GOV.UK"
+    "Why are you appealing this penalty? - Appeal a CIS Penalty - GOV.UK"
 
   val hmrcOnlineServicesUnavailable: String = "#value_0"
 
