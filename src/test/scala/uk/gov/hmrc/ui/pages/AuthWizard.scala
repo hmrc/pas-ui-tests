@@ -47,14 +47,14 @@ object AuthWizard extends BasePage {
   val btnSubmit: By       = By.id("submit")
   val btnAddEnrolment: By = By.id("add-ident-btn-0")
 
-  def buildRedirectUrl(loginType: LoginTypes, userType: UserTypes): String = {
+  def buildRedirectUrl(loginType: LoginTypes, userType: UserTypes, route: String = "appeal-a-cis-penalty"): String = {
     val Redirect =
       if (
         Env.baseUrl.equals(
           "http://localhost:9949/auth-login-stub/gg-sign-in?continue=http://localhost:61002/appeal-a-cis-penalty"
         )
-      ) "http://localhost:61002/appeal-a-cis-penalty"
-      else s"${Env.baseUrl}/appeal-a-cis-penalty"
+      ) s"http://localhost:61002/$route"
+      else s"${Env.baseUrl}/$route"
     Redirect
   }
 
@@ -94,11 +94,12 @@ object AuthWizard extends BasePage {
     enrolVal: String,
     enrolId2: String = "",
     enrolVal2: String = "",
-    authId: String = ""
+    authId: String = "",
+    route: String = "appeal-a-cis-penalty"
   ): Unit = {
     AuthWizard.navigateToPage(url)
 
-    sendKeys(redirectUrl, buildRedirectUrl(HASDIRECT, Organisation))
+    sendKeys(redirectUrl, buildRedirectUrl(HASDIRECT, Organisation, route))
 
     fillInputs(
       affGrp,
