@@ -21,10 +21,10 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object CISAppealReceived extends BasePage {
 
-  override def pageUrl: String = "appeal-a-cis-penalty/cis-appeal-recieved"
+  override def pageUrl: String = "appeal-a-cis-penalty/appeal-received"
 
   override def pageTitle: String =
-    "Appeal received - Penalties and Appeals - GOV.UK"
+    "Appeal received - Appeal a CIS Penalty - GOV.UK"
 
   val viewOrPrintAppealConfirmation = "a[href = '/appeal-a-cis-penalty/appeal-confirmation']"
 

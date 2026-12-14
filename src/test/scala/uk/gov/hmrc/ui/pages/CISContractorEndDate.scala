@@ -21,10 +21,10 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object CISContractorEndDate extends BasePage {
 
-  override def pageUrl: String = "appeal-a-cis-penalty/cis-contractor-end-date"
+  override def pageUrl: String = "appeal-a-cis-penalty/you-told-us-you-are-no-longer-a-cis-contractor"
 
   override def pageTitle: String =
-    "Your CIS registration - Penalties and Appeals - GOV.UK"
+    "You told us you are no longer a CIS contractor - Appeal a CIS Penalty - GOV.UK"
 
   val day: String = "value.day"
 

@@ -24,15 +24,15 @@ object SendYourAppeal extends BasePage {
   override def pageUrl: String = "cis-paye-penalties-and-appeals/send-your-appeal"
 
   override def pageTitle: String =
-    "Send your appeal - Penalties and Appeals - GOV.UK"
+    "Send your appeal - Appeal a CIS Penalty - GOV.UK"
 
-  val reasonForAppeal = "a[href = '/appeal-a-cis-penalty/why-you-are-appealing/change']"
+  val reasonForAppeal = "a[href = '/appeal-a-cis-penalty/reason-for-appeal/change']"
 
-  val excuseEndDateKnown = "a[href = '/appeal-a-cis-penalty/excuse-end-date-known/change']"
+  val excuseEndDateKnown = "a[href = '/appeal-a-cis-penalty/add-reasonable-excuse-end-date/change']"
 
-  val reasonableExcuseEndDate = "a[href = '/appeal-a-cis-penalty/reasonable-excuse-end-date/change']"
+  val reasonableExcuseEndDate = "a[href = '/appeal-a-cis-penalty/enter-reasonable-excuse-end-date/change']"
 
-  val cisContractorEndDate = "a[href = '/appeal-a-cis-penalty/cis-contractor-end-date/change']"
+  val cisContractorEndDate = "a[href = '/appeal-a-cis-penalty/you-told-us-you-are-no-longer-a-cis-contractor/change']"
 
   val whenDidYouFileTheReturn = "a[href = '/appeal-a-cis-penalty/when-did-you-file-the-return/change']"
 

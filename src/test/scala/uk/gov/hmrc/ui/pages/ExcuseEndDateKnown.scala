@@ -16,15 +16,14 @@
 
 package uk.gov.hmrc.ui.pages
 
-import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
 object ExcuseEndDateKnown extends BasePage {
 
-  override def pageUrl: String = "appeal-a-cis-penalty/excuse-end-date-known"
+  override def pageUrl: String = "appeal-a-cis-penalty/add-reasonable-excuse-end-date"
 
   override def pageTitle: String =
-    "Do you know when your reasonable excuse ended? - Penalties and Appeals - GOV.UK"
+    "Do you know when your reasonable excuse ended? - Appeal a CIS Penalty - GOV.UK"
 
   val yes: String = "#value"
 

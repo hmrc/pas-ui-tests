@@ -24,7 +24,7 @@ object FileTheReturnDate extends BasePage {
   override def pageUrl: String = "appeal-a-cis-penalty/when-did-you-file-the-return"
 
   override def pageTitle: String =
-    "When did you file the return? - Penalties and Appeals - GOV.UK"
+    "When did you file the return? - Appeal a CIS Penalty - GOV.UK"
 
   val day: String = "value.day"
 
