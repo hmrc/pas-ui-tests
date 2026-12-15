@@ -74,6 +74,25 @@ class payeFlowSpec
       Then("the PAYEAppealablePenalties page is shown")
       PAYEAppealablePenalties.verifyPageTitle(PAYEAppealablePenalties.pageTitle)
 
+      When("the user selects a penalty id to begin appealing")
+      PAYEAppealablePenalties.clickPenaltyID()
+      Then("the BeforeYouStart page is shown")
+      PAYEBeforeYouStart.verifyPageTitle(PAYEBeforeYouStart.pageTitle)
+
+      When("the user starts the appeal")
+      PAYEBeforeYouStart.clickStartTheAppealButton()
+      Then("the PAYEReasonForAppeal page is shown")
+      PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
+
+      When("the user selects someone close to me died as the reason for appealing")
+      PAYEReasonForAppeal.radioButton(PAYEReasonForAppeal.someoneCloseDied)
+      PAYEReasonForAppeal.clickContinueButton()
+      Then("the PAYEEnterReasonableExcuseEndDate page is shown")
+      PAYEEnterReasonableExcuseEndDate.verifyPageTitle(PAYEEnterReasonableExcuseEndDate.pageTitle)
+
+      When("the user provides their reasonable excuse end date")
+      PAYEEnterReasonableExcuseEndDate.enterReasonableExcuseEndDate()
+
     }
 
     Scenario("PAYE Penalties and Appeals Flow for excuse group 3 - None of these") {
@@ -92,6 +111,31 @@ class payeFlowSpec
       )
       Then("the PAYEAppealablePenalties page is shown")
       PAYEAppealablePenalties.verifyPageTitle(PAYEAppealablePenalties.pageTitle)
+
+      When("the user selects a penalty id to begin appealing")
+      PAYEAppealablePenalties.clickPenaltyID()
+      Then("the BeforeYouStart page is shown")
+      PAYEBeforeYouStart.verifyPageTitle(PAYEBeforeYouStart.pageTitle)
+
+      When("the user starts the appeal")
+      PAYEBeforeYouStart.clickStartTheAppealButton()
+      Then("the PAYEReasonForAppeal page is shown")
+      PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
+
+      When("the user selects none of these as the reason for appealing")
+      PAYEReasonForAppeal.radioButton(PAYEReasonForAppeal.noneOfThese)
+      PAYEReasonForAppeal.clickContinueButton()
+      Then("the PAYEAddReasonableExcuseEndDate page is shown")
+      PAYEAddReasonableExcuseEndDate.verifyPageTitle(PAYEAddReasonableExcuseEndDate.pageTitle)
+
+      When("the user confirms they know when their reasonable excuse ended")
+      PAYEAddReasonableExcuseEndDate.radioButton(PAYEAddReasonableExcuseEndDate.yes)
+      PAYEAddReasonableExcuseEndDate.clickContinueButton()
+      Then("the PAYEEnterReasonableExcuseEndDate page is shown")
+      PAYEEnterReasonableExcuseEndDate.verifyPageTitle(PAYEEnterReasonableExcuseEndDate.pageTitle)
+
+      When("the user provides their reasonable excuse end date")
+      PAYEEnterReasonableExcuseEndDate.enterReasonableExcuseEndDate()
 
     }
 
