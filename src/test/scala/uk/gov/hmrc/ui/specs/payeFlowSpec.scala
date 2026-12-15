@@ -81,7 +81,7 @@ class payeFlowSpec
 
       When("the user starts the appeal")
       PAYEBeforeYouStart.clickStartTheAppealButton()
-      Then("the CISWhyYouAreAppealing page is shown")
+      Then("the PAYEReasonForAppeal page is shown")
       PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
 
       When("the user selects someone close to me died as the reason for appealing")
@@ -119,7 +119,7 @@ class payeFlowSpec
 
       When("the user starts the appeal")
       PAYEBeforeYouStart.clickStartTheAppealButton()
-      Then("the CISWhyYouAreAppealing page is shown")
+      Then("the PAYEReasonForAppeal page is shown")
       PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
 
       When("the user selects none of these as the reason for appealing")
