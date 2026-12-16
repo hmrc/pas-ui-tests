@@ -18,30 +18,34 @@ package uk.gov.hmrc.ui.pages
 
 import uk.gov.hmrc.ui.pages.BasePage
 
-object PAYEReasonForAppeal extends BasePage {
+object PayeReasonForAppealLateFiling extends BasePage {
 
   override def pageUrl: String = "appeal-a-paye-penalty/reason-for-appeal"
 
   override def pageTitle: String =
-    "Why are you appealing this penalty? - Appeal a PAYE Penalty - GOV.UK"
+    "What is the main reason for appealing this penalty? - Appeal a PAYE Penalty - GOV.UK"
 
-  val hmrcOnlineServicesUnavailable: String = "#value_0"
+  val hmrcDidNotApplyTemporary: String = "#value_0"
 
-  val deemedContractor: String = "#value_1"
+  val hmrcFilingExpectation: String = "#value_1"
 
-  val noLongerCisContractor: String = "#value_2"
+  val didNotPayEmployees: String = "#value_2"
 
   val filedReturnOnTime: String = "#value_3"
 
-  val seriousOrLifeThreateningIllness: String = "#value_4"
+  val filedReturnedWithIncorrectInformation: String = "#value_4"
 
-  val issuesWithComputerOrSoftware: String = "#value_5"
+  val seriousOrLifeThreateningIllness: String = "#value_5"
 
-  val victimOfACrime: String = "#value_6"
+  val issuesWithComputerOrSoftware: String = "#value_6"
 
-  val someoneCloseDied: String = "#value_7"
+  val hadNoEmployeesDuringPenaltyPeriod: String = "#value_7"
 
-  val fireFloodOrNaturalDisaster: String = "#value_8"
+  val victimOfACrime: String = "#value_8"
 
-  val noneOfThese: String = "#value_10"
+  val someoneCloseDied: String = "#value_9"
+
+  val fireFloodOrNaturalDisaster: String = "#value_10"
+
+  val noneOfThese: String = "#value_12"
 }

@@ -38,7 +38,7 @@ class payeFlowSpec
 
   Feature("PAYE Penalties and Appeals Flow") {
 
-    Scenario("PAYE Penalties and Appeals Flow for excuse group 1 - TTP") {
+    Scenario("PAYE Penalties and Appeals Flow - Late Filing Penalty - for excuse group 1 - TTP") {
 
       Given("the user is logged in through the AuthWizard page")
       AuthWizard.login(
@@ -55,9 +55,23 @@ class payeFlowSpec
       Then("the PAYEAppealablePenalties page is shown")
       PAYEAppealablePenalties.verifyPageTitle(PAYEAppealablePenalties.pageTitle)
 
+      When("the user selects a penalty id to begin appealing")
+      PAYEAppealablePenalties.clickPenaltyID()
+      Then("the BeforeYouStart page is shown")
+      PAYEBeforeYouStart.verifyPageTitle(PAYEBeforeYouStart.pageTitle)
+
+      When("the user starts the appeal")
+      PAYEBeforeYouStart.clickStartTheAppealButton()
+      Then("the PAYE What is the main reason for this appeal page is shown")
+      PayeReasonForAppealLatePayment.verifyPageTitle(PayeReasonForAppealLatePayment.pageTitle)
+
+      When("the user selects hmrc's online services are unavailable as the reason for appealing")
+      PayeReasonForAppealLatePayment.radioButton(PayeReasonForAppealLatePayment.timeToPayArrangement)
+      PayeReasonForAppealLatePayment.clickContinueButton()
+
     }
 
-    Scenario("PAYE Penalties and Appeals Flow for excuse group 2 - Illness") {
+    Scenario("PAYE Penalties and Appeals Flow for excuse group 2 - Someone close died") {
 
       Given("the user is logged in through the AuthWizard page")
       AuthWizard.login(
@@ -75,18 +89,18 @@ class payeFlowSpec
       PAYEAppealablePenalties.verifyPageTitle(PAYEAppealablePenalties.pageTitle)
 
       When("the user selects a penalty id to begin appealing")
-      PAYEAppealablePenalties.clickPenaltyID()
+      PAYEAppealablePenalties.clickPenaltyID2()
       Then("the BeforeYouStart page is shown")
       PAYEBeforeYouStart.verifyPageTitle(PAYEBeforeYouStart.pageTitle)
 
       When("the user starts the appeal")
       PAYEBeforeYouStart.clickStartTheAppealButton()
       Then("the PAYEReasonForAppeal page is shown")
-      PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
+      PayeReasonForAppealLateFiling.verifyPageTitle(PayeReasonForAppealLateFiling.pageTitle)
 
       When("the user selects someone close to me died as the reason for appealing")
-      PAYEReasonForAppeal.radioButton(PAYEReasonForAppeal.someoneCloseDied)
-      PAYEReasonForAppeal.clickContinueButton()
+      PayeReasonForAppealLateFiling.radioButton(PayeReasonForAppealLateFiling.someoneCloseDied)
+      PayeReasonForAppealLateFiling.clickContinueButton()
       Then("the PAYEEnterReasonableExcuseEndDate page is shown")
       PAYEEnterReasonableExcuseEndDate.verifyPageTitle(PAYEEnterReasonableExcuseEndDate.pageTitle)
 
@@ -120,11 +134,11 @@ class payeFlowSpec
       When("the user starts the appeal")
       PAYEBeforeYouStart.clickStartTheAppealButton()
       Then("the PAYEReasonForAppeal page is shown")
-      PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
+      PayeReasonForAppealLateFiling.verifyPageTitle(PayeReasonForAppealLateFiling.pageTitle)
 
       When("the user selects none of these as the reason for appealing")
-      PAYEReasonForAppeal.radioButton(PAYEReasonForAppeal.noneOfThese)
-      PAYEReasonForAppeal.clickContinueButton()
+      PayeReasonForAppealLateFiling.radioButton(PayeReasonForAppealLateFiling.noneOfThese)
+      PayeReasonForAppealLateFiling.clickContinueButton()
       Then("the PAYEAddReasonableExcuseEndDate page is shown")
       PAYEAddReasonableExcuseEndDate.verifyPageTitle(PAYEAddReasonableExcuseEndDate.pageTitle)
 
@@ -164,7 +178,11 @@ class payeFlowSpec
       When("the user starts the appeal")
       PAYEBeforeYouStart.clickStartTheAppealButton()
       Then("the PAYEReasonForAppeal page is shown")
-      PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
+      PayeReasonForAppealLatePayment.verifyPageTitle(PayeReasonForAppealLatePayment.pageTitle)
+
+      When("the user selects none of these as the reason for appealing")
+      PayeReasonForAppealLatePayment.radioButton(PayeReasonForAppealLatePayment.hadNoEmployeesDuringPenaltyPeriod)
+      PayeReasonForAppealLatePayment.clickContinueButton()
     }
   }
 }

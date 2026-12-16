@@ -28,7 +28,10 @@ object PAYEAppealablePenalties extends BasePage {
 
   val penaltyID = "(//a[starts-with(@href, '/appeal-a-paye-penalty/before-you-start/')])[1]"
 
-  def clickPenaltyID(): Unit =
-    click(By.xpath(penaltyID))
+  val penaltyID2 = "(//a[starts-with(@href, '/appeal-a-paye-penalty/before-you-start/')])[2]"
+
+  def clickPenaltyID(): Unit = click(By.xpath(penaltyID))
+
+  def clickPenaltyID2(): Unit = click(By.xpath(penaltyID2))
 
 }
