@@ -156,6 +156,15 @@ class payeFlowSpec
       Then("the PAYEAppealablePenalties page is shown")
       PAYEAppealablePenalties.verifyPageTitle(PAYEAppealablePenalties.pageTitle)
 
+      When("the user selects a penalty id to begin appealing")
+      PAYEAppealablePenalties.clickPenaltyID()
+      Then("the BeforeYouStart page is shown")
+      PAYEBeforeYouStart.verifyPageTitle(PAYEBeforeYouStart.pageTitle)
+
+      When("the user starts the appeal")
+      PAYEBeforeYouStart.clickStartTheAppealButton()
+      Then("the PAYEReasonForAppeal page is shown")
+      PAYEReasonForAppeal.verifyPageTitle(PAYEReasonForAppeal.pageTitle)
     }
   }
 }
