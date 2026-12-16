@@ -23,7 +23,7 @@ object CISWhyYouAreAppealing extends BasePage {
   override def pageUrl: String = "appeal-a-cis-penalty/reason-for-appeal"
 
   override def pageTitle: String =
-    "Why are you appealing this penalty? - Appeal a CIS Penalty - GOV.UK"
+    "What is the main reason for appealing this penalty? - Appeal a CIS Penalty - GOV.UK"
 
   val hmrcOnlineServicesUnavailable: String = "#value_0"
 
