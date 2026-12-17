@@ -68,6 +68,14 @@ class payeFlowSpec
       When("the user selects hmrc's online services are unavailable as the reason for appealing")
       PayeReasonForAppealLatePayment.radioButton(PayeReasonForAppealLatePayment.timeToPayArrangement)
       PayeReasonForAppealLatePayment.clickContinueButton()
+      Then("the PayeAdditionalDetails page is shown")
+      PayeAdditionalDetails.verifyPageTitle(PayeAdditionalDetails.pageTitle)
+
+      When("the user provides more details about their reason for appealing")
+      PayeAdditionalDetails.input(
+        By.id(PayeAdditionalDetails.reasonForAppeal),
+        PayeAdditionalDetails.reasonForAppealInput
+      )
 
     }
 
@@ -106,7 +114,15 @@ class payeFlowSpec
 
       When("the user provides their reasonable excuse end date")
       PAYEEnterReasonableExcuseEndDate.enterReasonableExcuseEndDate()
+      PAYEEnterReasonableExcuseEndDate.clickContinueButton()
+      Then("the PayeAdditionalDetails page is shown")
+      PayeAdditionalDetails.verifyPageTitle(PayeAdditionalDetails.pageTitle)
 
+      When("the user provides more details about their reason for appealing")
+      PayeAdditionalDetails.input(
+        By.id(PayeAdditionalDetails.reasonForAppeal),
+        PayeAdditionalDetails.reasonForAppealInput
+      )
     }
 
     Scenario("PAYE Penalties and Appeals Flow for excuse group 3 - None of these") {
@@ -150,6 +166,15 @@ class payeFlowSpec
 
       When("the user provides their reasonable excuse end date")
       PAYEEnterReasonableExcuseEndDate.enterReasonableExcuseEndDate()
+      PAYEEnterReasonableExcuseEndDate.clickContinueButton()
+      Then("the PayeAdditionalDetails page is shown")
+      PayeAdditionalDetails.verifyPageTitle(PayeAdditionalDetails.pageTitle)
+
+      When("the user provides more details about their reason for appealing")
+      PayeAdditionalDetails.input(
+        By.id(PayeAdditionalDetails.reasonForAppeal),
+        PayeAdditionalDetails.reasonForAppealInput
+      )
 
     }
 
@@ -188,6 +213,16 @@ class payeFlowSpec
 
       When("the user provides the date they stopped employing people")
       WhenDidYouStopEmployingPeople.enterWhenDidYouStopEmployingPeople()
+      WhenDidYouStopEmployingPeople.clickContinueButton()
+      Then("the PayeAdditionalDetails page is shown")
+      PayeAdditionalDetails.verifyPageTitle(PayeAdditionalDetails.pageTitle)
+
+      When("the user provides more details about their reason for appealing")
+      PayeAdditionalDetails.input(
+        By.id(PayeAdditionalDetails.reasonForAppeal),
+        PayeAdditionalDetails.reasonForAppealInput
+      )
+
     }
   }
 }
