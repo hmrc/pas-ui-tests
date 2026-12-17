@@ -21,7 +21,7 @@ import uk.gov.hmrc.ui.pages.BasePage
 
 object WhenDidYouStopEmployingPeople extends BasePage {
 
-  override def pageUrl: String = "appeal-a-cis-penalty/you-told-us-you-are-no-longer-a-cis-contractor"
+  override def pageUrl: String = "appeal-a-paye-penalty/when-did-you-stop-employing-people"
 
   override def pageTitle: String =
     "When did you stop employing people? - Appeal a PAYE Penalty - GOV.UK"
