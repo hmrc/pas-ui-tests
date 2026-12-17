@@ -178,11 +178,16 @@ class payeFlowSpec
       When("the user starts the appeal")
       PAYEBeforeYouStart.clickStartTheAppealButton()
       Then("the PAYEReasonForAppeal page is shown")
-      PayeReasonForAppealLatePayment.verifyPageTitle(PayeReasonForAppealLatePayment.pageTitle)
+      PayeReasonForAppealLateFiling.verifyPageTitle(PayeReasonForAppealLateFiling.pageTitle)
 
-      When("the user selects none of these as the reason for appealing")
-      PayeReasonForAppealLatePayment.radioButton(PayeReasonForAppealLatePayment.hadNoEmployeesDuringPenaltyPeriod)
-      PayeReasonForAppealLatePayment.clickContinueButton()
+      When("the user selects i had no employees during the penalty period as the reason for appealing")
+      PayeReasonForAppealLateFiling.radioButton(PayeReasonForAppealLateFiling.hadNoEmployeesDuringPenaltyPeriod)
+      PayeReasonForAppealLateFiling.clickContinueButton()
+      Then("the WhenDidYouStopEmployingPeople page is shown")
+      WhenDidYouStopEmployingPeople.verifyPageTitle(WhenDidYouStopEmployingPeople.pageTitle)
+
+      When("the user provides the date they stopped employing people")
+      WhenDidYouStopEmployingPeople.enterWhenDidYouStopEmployingPeople()
     }
   }
 }
