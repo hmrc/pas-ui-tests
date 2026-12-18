@@ -121,10 +121,11 @@ object AuthWizard extends BasePage {
     enrolKey: String,
     enrolId: String,
     enrolVal: String,
-    authId: String = ""
+    authId: String = "",
+    route: String = "appeal-a-cis-penalty"
   ): Unit = {
     AuthWizard.navigateToPage(url)
-    sendKeys(redirectUrl, buildRedirectUrl(HASDIRECT, Agent))
+    sendKeys(redirectUrl, buildRedirectUrl(HASDIRECT, Agent, route))
     fillInputs(affGrp, enrolKey, enrolId, enrolVal, authId)
     click(btnSubmit)
   }
