@@ -22,7 +22,7 @@ import org.scalatest.verbs.ShouldVerb
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.{AuthWizard, BeforeYouStart, CISAdditionalDetails, CISAppealConfirmation, CISAppealReceived, CISAppealablePenalties, CISContractorEndDate, CISWhyYouAreAppealing, ExcuseEndDateKnown, FileTheReturnDate, ReasonableExcuseEndDate, SendYourAppeal}
 import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
-import uk.gov.hmrc.ui.util.Users.UserTypes.Organisation
+import uk.gov.hmrc.ui.util.Users.UserTypes.{Agent, Organisation}
 import org.openqa.selenium.By
 import uk.gov.hmrc.selenium.webdriver.Driver.instance
 
@@ -348,6 +348,48 @@ class cisFlowSpec
         "100",
         "TaxOfficeReference",
         "AB123"
+      )
+      Then("the CISAppealablePenalties page is shown")
+      CISAppealablePenalties.verifyPageTitle(CISAppealablePenalties.pageTitle)
+
+      When("the user selects a penalty id to begin appealing")
+      CISAppealablePenalties.clickPenaltyID()
+      Then("the BeforeYouStart page is shown")
+      BeforeYouStart.verifyPageTitle(BeforeYouStart.pageTitle)
+
+      When("the user starts the appeal")
+      BeforeYouStart.clickStartTheAppealButton()
+      Then("the CISWhyYouAreAppealing page is shown")
+      CISWhyYouAreAppealing.verifyPageTitle(CISWhyYouAreAppealing.pageTitle)
+
+      When("the user selects i am a deemed contractor as the reason for appealing")
+      CISWhyYouAreAppealing.radioButton(CISWhyYouAreAppealing.deemedContractor)
+      CISWhyYouAreAppealing.clickContinueButton()
+      Then("the SendYourAppeal page is shown")
+      SendYourAppeal.verifyPageTitle(SendYourAppeal.pageTitle)
+
+      When("the user accepts and sends their appeal")
+      SendYourAppeal.clickAcceptAndSend()
+      Then("the CISAppealReceived page is shown")
+      CISAppealReceived.verifyPageTitle(CISAppealReceived.pageTitle)
+
+      When("the user views their appeal confirmation")
+      CISAppealReceived.clickViewOrPrintAppealConfirmation()
+      Then("the CISAppealConfirmation page is shown")
+      CISAppealConfirmation.verifyPageTitle(CISAppealConfirmation.pageTitle)
+    }
+
+    Scenario("CIS Penalties and Appeals Flow as an Agent") {
+
+      Given("the user is logged in through the AuthWizard page")
+      AuthWizard.loginAgent(
+        HASDIRECT,
+        Agent,
+        "Agent",
+        "IR-PAYE-AGENT",
+        "IRAgentReference",
+        "AGT123",
+        route = "cis/org/100/AB123/appeal"
       )
       Then("the CISAppealablePenalties page is shown")
       CISAppealablePenalties.verifyPageTitle(CISAppealablePenalties.pageTitle)

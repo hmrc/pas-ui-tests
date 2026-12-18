@@ -26,8 +26,8 @@ object CISAppealReceived extends BasePage {
   override def pageTitle: String =
     "Appeal received - Appeal a CIS Penalty - GOV.UK"
 
-  val viewOrPrintAppealConfirmation = "a[href = '/appeal-a-cis-penalty/appeal-confirmation']"
+  val viewOrPrintAppealConfirmation = "//a[normalize-space()='View or print your appeal confirmation']"
 
-  def clickViewOrPrintAppealConfirmation(): Unit = click(By.cssSelector(viewOrPrintAppealConfirmation))
+  def clickViewOrPrintAppealConfirmation(): Unit = click(By.xpath(viewOrPrintAppealConfirmation))
 
 }

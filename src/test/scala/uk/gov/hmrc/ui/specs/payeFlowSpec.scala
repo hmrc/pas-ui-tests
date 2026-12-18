@@ -24,7 +24,7 @@ import uk.gov.hmrc.selenium.webdriver.Driver.instance
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
-import uk.gov.hmrc.ui.util.Users.UserTypes.Organisation
+import uk.gov.hmrc.ui.util.Users.UserTypes.{Agent, Organisation}
 
 class payeFlowSpec
     extends AnyFeatureSpec
@@ -223,6 +223,41 @@ class payeFlowSpec
         PayeAdditionalDetails.reasonForAppealInput
       )
 
+    }
+
+    Scenario("PAYE Penalties and Appeals Flow with Agent login") {
+
+      Given("the user is logged in through the AuthWizard page")
+      AuthWizard.login(
+        HASDIRECT,
+        Agent,
+        "Agent",
+        "IR-PAYE-AGENT",
+        "IRAgentReference",
+        "AGT123",
+        route = "paye/org/100/MZ00001/appeal"
+      )
+      Then("the PAYEAppealablePenalties page is shown")
+      PAYEAppealablePenalties.verifyPageTitle(PAYEAppealablePenalties.pageTitle)
+
+      When("the user selects a penalty id to begin appealing")
+      PAYEAppealablePenalties.clickPenaltyID()
+      Then("the BeforeYouStart page is shown")
+      PAYEBeforeYouStart.verifyPageTitle(PAYEBeforeYouStart.pageTitle)
+
+      When("the user starts the appeal")
+      PAYEBeforeYouStart.clickStartTheAppealButton()
+      Then("the PAYEReasonForAppeal page is shown")
+      PayeReasonForAppealLateFiling.verifyPageTitle(PayeReasonForAppealLateFiling.pageTitle)
+
+      When("the user selects i had no employees during the penalty period as the reason for appealing")
+      PayeReasonForAppealLateFiling.radioButton(PayeReasonForAppealLateFiling.hadNoEmployeesDuringPenaltyPeriod)
+      PayeReasonForAppealLateFiling.clickContinueButton()
+      Then("the WhenDidYouStopEmployingPeople page is shown")
+      WhenDidYouStopEmployingPeople.verifyPageTitle(WhenDidYouStopEmployingPeople.pageTitle)
+
+      When("the user provides the date they stopped employing people")
+      WhenDidYouStopEmployingPeople.enterWhenDidYouStopEmployingPeople()
     }
   }
 }
